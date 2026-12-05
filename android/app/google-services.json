@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "867123634846",
+    "project_id": "power-play-808ec",
+    "storage_bucket": "power-play-808ec.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:867123634846:android:35c4708d8a17a74819918f",
+        "android_client_info": {
+          "package_name": "com.example.flutter_projects"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyB85qS7Ee4Dj3hcfDItDYDUtNziAl8uJCU"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

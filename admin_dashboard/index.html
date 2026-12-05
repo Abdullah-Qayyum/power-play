@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PowerPlay Admin | Venue Verification</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <i class="fas fa-bolt"></i>
+                <span>Power <span>Play</span> Admin</span>
+            </div>
+            <nav class="nav-menu">
+                <a href="#" class="nav-item active">
+                    <i class="fas fa-shield-alt"></i>
+                    <span>Verifications</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <i class="fas fa-store"></i>
+                    <span>Venues</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <i class="fas fa-users"></i>
+                    <span>Users</span>
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <button id="logoutBtn" class="logout-btn">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-bar">
+                <h1>Verification Requests</h1>
+                <div class="user-info">
+                    <span id="adminEmail">admin@powerplay.com</span>
+                </div>
+            </header>
+
+            <section class="dashboard-section">
+                <div id="loading" class="loading-state">
+                    <div class="spinner"></div>
+                    <p>Fetching requests...</p>
+                </div>
+
+                <div id="requestList" class="request-grid">
+                    <!-- Cards will be injected here -->
+                </div>
+
+                <div id="noRequests" class="empty-state hidden">
+                    <i class="fas fa-check-circle"></i>
+                    <h3>All caught up!</h3>
+                    <p>There are no pending verification requests at the moment.</p>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modal for detailed review -->
+    <div id="reviewModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalVenueName">Venue Name</h2>
+                <button id="closeModal" class="close-btn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="document-viewer">
+                    <div class="doc-item">
+                        <h3>Business Registration</h3>
+                        <img id="docBusiness" src="" alt="Business Registration">
+                    </div>
+                    <div class="doc-item">
+                        <h3>Owner ID</h3>
+                        <img id="docCnic" src="" alt="CNIC/ID">
+                    </div>
+                    <div class="doc-item">
+                        <h3>Utility Bill</h3>
+                        <img id="docBill" src="" alt="Utility Bill">
+                    </div>
+                </div>
+                <div class="review-actions">
+                    <label for="adminNotes">Admin Feedback (optional)</label>
+                    <textarea id="adminNotes" placeholder="Explain why you are approving or rejecting..."></textarea>
+                    
+                    <div class="btn-group">
+                        <button id="rejectBtn" class="btn btn-danger">Reject Venue</button>
+                        <button id="approveBtn" class="btn btn-success">Approve Venue</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Firebase Scripts -->
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+    
+    <script src="app.js"></script>
+</body>
+</html>
